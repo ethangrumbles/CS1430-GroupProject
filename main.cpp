@@ -11,10 +11,10 @@ int main(int argc, char* argv[]){
 
     SDL_Plotter g(maze.getHeightPx(), maze.getWidthPx());
     Player ball(maze.getStart());
-    ball.loadSprite("player.bmp");   // si falla, se queda el círculo amarillo
+    ball.loadSprite("player.bmp");   // if it fails, the yellow circle is used
 
     if(!maze.loadBackground("maze.bmp"))
-        cout << "No se pudo cargar fondo.bmp" << endl;
+        cout << "Could not load maze.bmp" << endl;
     maze.draw(g);
     ball.draw(g);
     g.update();

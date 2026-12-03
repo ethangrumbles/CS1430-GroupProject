@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <SDL2/SDL.h>
 
-const color BALL_COLOR(255, 255, 0);   // amarillo (respaldo si no hay imagen)
+const color BALL_COLOR(255, 255, 0);   // yellow (fallback if there is no image)
 const int   TURN_SLACK = CELL_SIZE / 4;
 
 static int tileCenter(int v){
@@ -15,7 +15,7 @@ Player::Player(point start, int radius, int speed){
     this->radius = radius;
     this->speed  = speed;
     dx = dy = wantDx = wantDy = 0;
-    spriteW = spriteH = 0;   // 0 = no hay imagen cargada
+    spriteW = spriteH = 0;   // 0 = no image loaded
 }
 
 point Player::getPosition() const {
@@ -122,7 +122,7 @@ void Player::draw(SDL_Plotter& p) const {
         return;
     }
 
-    // Respaldo: círculo amarillo
+    // Fallback: yellow circle
     for(int j = -radius; j <= radius; j++){
         for(int i = -radius; i <= radius; i++){
             if(i*i + j*j <= radius*radius)

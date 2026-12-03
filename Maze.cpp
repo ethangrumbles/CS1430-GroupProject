@@ -33,7 +33,7 @@ bool Maze::load(const string& filename){
 bool Maze::loadBackground(const string& file){
     SDL_Surface* raw = SDL_LoadBMP(file.c_str());
     if(!raw){
-        raw = SDL_LoadBMP(("../" + file).c_str());   // mismo respaldo que load()
+        raw = SDL_LoadBMP(("../" + file).c_str());   // same fallback as load()
         if(!raw) return false;
     }
 
@@ -99,7 +99,7 @@ void Maze::redraw(SDL_Plotter& p, int x0, int y0, int x1, int y1) const {
             char t = tileAt(x, y);
             if(t == '#'){
                 if(bgW > 0){
-                    // pared: píxel de la imagen (escalada al tamaño del maze)
+                    // wall: pixel from the image (scaled to the maze size)
                     int sx = x * bgW / getWidthPx();
                     int sy = y * bgH / getHeightPx();
                     p.plotPixel(x, y, bg[sy * bgW + sx]);
@@ -112,7 +112,7 @@ void Maze::redraw(SDL_Plotter& p, int x0, int y0, int x1, int y1) const {
                 p.plotPixel(x, y, ROOM_COLOR[t - '1']);
             }
             else{
-                p.plotPixel(x, y, FLOOR_COLOR);   // pasillo liso (negro)
+                p.plotPixel(x, y, FLOOR_COLOR);   // plain corridor (black)
             }
         }
     }
@@ -122,8 +122,8 @@ void Maze::draw(SDL_Plotter& p) const {
     redraw(p, 0, 0, getWidthPx() - 1, getHeightPx() - 1);
 }
 
-// Collision: ahora usa la cuadrícula, no el color de la pantalla,
-// así el fondo no afecta a las colisiones.
+// Collision: now uses the grid, not the screen color,
+// so the background does not affect collisions.
 bool Maze::isWall(SDL_Plotter& p, int x, int y) const {
-    return tileAt(x, y) == '#';   // tileAt devuelve '#' fuera del mapa
+    return tileAt(x, y) == '#';   // tileAt returns '#' outside the map
 }
