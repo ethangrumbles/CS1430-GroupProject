@@ -11,14 +11,14 @@ class Maze {
 private:
     vector<string> grid;
 
-    vector<color> bg;        // pixeles de la imagen de fondo
-    int bgW = 0, bgH = 0;    // tamaño de la imagen (0 = sin fondo)
+    vector<color> bg;        // pixels of the background image
+    int bgW = 0, bgH = 0;    // image size (0 = no background)
 
     char   tileAt(int x, int y) const;        // tile under a pixel
 
 public:
     bool   load(const string& filename);      // false if missing/invalid
-    bool   loadBackground(const string& file);// false si no se pudo cargar el BMP
+    bool   loadBackground(const string& file);// false if the BMP could not be loaded
 
     int    getWidthPx()  const;
     int    getHeightPx() const;

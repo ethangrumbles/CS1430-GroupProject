@@ -15,9 +15,9 @@ private:
     int speed;              // pixels per frame
     int dx, dy;             // direction currently moving
     int wantDx, wantDy;     // direction the player last asked for
-    vector<color> sprite;   // colores de cada píxel de la imagen
-    vector<bool>  opaque;   // true = se pinta, false = transparente
-    int spriteW, spriteH;   // tamaño de la imagen
+    vector<color> sprite;   // color of each pixel of the image
+    vector<bool>  opaque;   // true = drawn, false = transparent
+    int spriteW, spriteH;   // image size
 
     bool canFit(SDL_Plotter& p, const Maze& m, int cx, int cy) const;
     void erase(SDL_Plotter& p, const Maze& m) const;
