@@ -10,15 +10,10 @@ const int CELL_SIZE = 20;   // each map character is a 20x20 pixel tile
 class Maze {
 private:
     vector<string> grid;
-
-    vector<color> bg;        // pixels of the background image
-    int bgW = 0, bgH = 0;    // image size (0 = no background)
-
     char   tileAt(int x, int y) const;        // tile under a pixel
 
 public:
     bool   load(const string& filename);      // false if missing/invalid
-    bool   loadBackground(const string& file);// false if the BMP could not be loaded
 
     int    getWidthPx()  const;
     int    getHeightPx() const;
@@ -33,6 +28,7 @@ public:
 
     bool   isWall(SDL_Plotter& p, int x, int y) const;  // uses the grid
     int    getRoomAt(int x, int y) const;     // 1-4 inside a room, else 0
+    bool   getRoomCenter(int room, point& out) const; // false if that room does not exist.
 };
 
 #endif // MAZE_H_

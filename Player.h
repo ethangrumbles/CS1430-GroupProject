@@ -1,5 +1,3 @@
-
-
 #ifndef PLAYER_H_
 #define PLAYER_H_
 
@@ -30,6 +28,9 @@ public:
     void  draw(SDL_Plotter& p) const;                  // paint the ball
     [[nodiscard]] point getPosition() const;
     bool loadSprite(const char* file);
+    [[nodiscard]] point getDirection() const { return point(dx, dy); }
+    [[nodiscard]] int   getRadius()    const { return radius; }
+    void  setPosition(point p);
 };
 
 #endif // PLAYER_H_
