@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <SDL2/SDL.h>
 
-const color BALL_COLOR(255, 255, 0);   // yellow (fallback if there is no image)
+const color BALL_COLOR(255, 255, 0);   // If the image fails to load, the yellow circle remains as a fallback.
 const int   TURN_SLACK = CELL_SIZE / 4;
 
 static int tileCenter(int v){
@@ -15,7 +15,7 @@ Player::Player(point start, int radius, int speed){
     this->radius = radius;
     this->speed  = speed;
     dx = dy = wantDx = wantDy = 0;
-    spriteW = spriteH = 0;   // 0 = no image loaded
+    spriteW = spriteH = 0;   // 0 = No image is loaded.
 }
 
 point Player::getPosition() const {
@@ -106,6 +106,12 @@ bool Player::loadSprite(const char* file){
     return true;
 }
 
+void Player::setPosition(point p){
+    x = p.x;
+    y = p.y;
+    dx = dy = wantDx = wantDy = 0;
+}
+
 void Player::draw(SDL_Plotter& p) const {
     if(spriteW > 0){
         int size = 2 * radius + 1;
@@ -122,7 +128,7 @@ void Player::draw(SDL_Plotter& p) const {
         return;
     }
 
-    // Fallback: yellow circle
+    // Fallback: Yellow circle.
     for(int j = -radius; j <= radius; j++){
         for(int i = -radius; i <= radius; i++){
             if(i*i + j*j <= radius*radius)

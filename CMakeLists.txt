@@ -10,6 +10,7 @@ add_executable(MazeGame
     Maze.cpp
     Player.cpp
     SDL_Plotter.cpp
+    Enemy.cpp
 )
 
 # --- SDL2 and SDL2_mixer -------------------------------------------------
