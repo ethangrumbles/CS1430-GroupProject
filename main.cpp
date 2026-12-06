@@ -97,7 +97,7 @@ int main(int argc, char* argv[])
             continue;
         }
 
-        // salen escalonados: 1.5 s, 2.5 s, 3.5 s, 4.5 s (aprox.)
+        // They leave staggered: about 1.5 s, 2.5 s, 3.5 s, 4.5 s.
         Enemy e(spawn, ENEMY_COLORS[i], ENEMY_MODE[i], 150 + i * 100);
 
         string file = "enemy" + to_string(i + 1) + ".bmp";
@@ -116,6 +116,8 @@ int main(int argc, char* argv[])
 
     int room;
     int lastRoom = 0;
+    int score = 0;
+    int lives = 3;
 
     while(!g.getQuit())
     {
@@ -148,9 +150,22 @@ int main(int argc, char* argv[])
 
         if(caught)
         {
-            cout << "Caught by an enemy!" << endl;
+            lives--;
+            cout << "Caught by an enemy! Lives left: " << lives << endl;
+
+            if(lives == 0)
+            {
+                for(int y = 0; y < g.getRow(); y++)
+                    for(int x = 0; x < g.getCol(); x++)
+                        g.plotPixel(x, y, color(200, 30, 30));
+                g.update();
+                cout << "Game over! Final score: " << score << endl;
+                g.Sleep(3000);
+                break;
+            }
+
             g.Sleep(600);
-            while(g.kbhit()) g.getKey();    // descartar teclas pendientes
+            while(g.kbhit()) g.getKey();    // discard pending keys
             resetGame(g, maze, ball, enemies);
             lastRoom = 0;
             continue;
@@ -158,6 +173,35 @@ int main(int argc, char* argv[])
 
         if(moved)
         {
+            // Eat the pellet on the tile the player is standing on.
+            int col = ball.getPosition().x / CELL_SIZE;
+            int row = ball.getPosition().y / CELL_SIZE;
+            if(maze.eatPellet(col, row))
+            {
+                score += 10;
+                cout << "Score: " << score << endl;
+            }
+
+            // Win: every pellet eaten.
+            if(maze.pelletsLeft() == 0)
+            {
+                for(int y = 0; y < g.getRow(); y++)
+                    for(int x = 0; x < g.getCol(); x++)
+                        g.plotPixel(x, y, color(30, 170, 60));
+                g.update();
+                cout << "You win! Final score: " << score << endl;
+                g.Sleep(3000);
+                break;
+            }
+
+            // Pick up a room token for bonus points.
+            int tokenRoom = maze.takeToken(ball.getPosition().x, ball.getPosition().y);
+            if(tokenRoom)
+            {
+                score += 50;
+                cout << "Room " << tokenRoom << " token! Score: " << score << endl;
+            }
+
             room = maze.getRoomAt(
                 ball.getPosition().x,
                 ball.getPosition().y

@@ -30,7 +30,56 @@ bool Maze::load(const string& filename){
         if(line.find('S') != string::npos) hasStart = true;
         grid.push_back(line);
     }
+
+    pellet.assign(grid.size(), vector<bool>(grid[0].size(), false));
+    for(size_t r = 0; r < grid.size(); r++)
+        for(size_t c = 0; c < grid[r].size(); c++)
+            if(grid[r][c] == '.') pellet[r][c] = true;
+
+    for(int i = 0; i < 4; i++)
+        tokenAlive[i] = getRoomCenter(i + 1, tokenPos[i]);
+
     return !grid.empty() && hasStart;
+}
+
+// Picks up the token if (x, y) is close enough to its center.
+int Maze::takeToken(int x, int y){
+    for(int i = 0; i < 4; i++){
+        if(!tokenAlive[i]) continue;
+        int dx = x - tokenPos[i].x;
+        int dy = y - tokenPos[i].y;
+        if(dx * dx + dy * dy <= 64){
+            tokenAlive[i] = false;
+            return i + 1;
+        }
+    }
+    return 0;
+}
+
+int Maze::tokensLeft() const {
+    int n = 0;
+    for(int i = 0; i < 4; i++)
+        if(tokenAlive[i]) n++;
+    return n;
+}
+
+bool Maze::hasPellet(int col, int row) const {
+    if(col < 0 || row < 0 || col >= getCols() || row >= getRows()) return false;
+    return pellet[row][col];
+}
+
+bool Maze::eatPellet(int col, int row){
+    if(!hasPellet(col, row)) return false;
+    pellet[row][col] = false;
+    return true;
+}
+
+int Maze::pelletsLeft() const {
+    int n = 0;
+    for(size_t r = 0; r < pellet.size(); r++)
+        for(size_t c = 0; c < pellet[r].size(); c++)
+            if(pellet[r][c]) n++;
+    return n;
 }
 
 
@@ -111,14 +160,24 @@ void Maze::redraw(SDL_Plotter& p,
             char t = tileAt(x, y);
 
             // ROOMS
-            if (t >= '1' && t <= '4')
-            {
-                p.plotPixel(x, y, ROOM_COLOR[t - '1']);
+            if (t >= '1' && t <= '4') {
+                color roomColor = ROOM_COLOR[t - '1'];
+
+                int i = t - '1';
+                if(tokenAlive[i]) {
+
+                    int tx = x - tokenPos[i].x;
+                    int ty = y - tokenPos[i].y;
+                    int d2 = tx * tx + ty * ty;
+                    if(d2 <= 25)      roomColor = color(255, 240, 80);
+                    else if(d2 <= 36) roomColor = color(0, 0, 0);
+                }
+
+                p.plotPixel(x, y, roomColor);
             }
 
             // WALLS
-            else if (t == '#')
-            {
+            else if (t == '#') {
                 int tileX = x % CELL_SIZE;
                 int tileY = y % CELL_SIZE;
 
@@ -158,6 +217,13 @@ void Maze::redraw(SDL_Plotter& p,
                 if (star)
                 {
                     floorColor = color(255, 255, 180);
+                }
+
+                if(hasPellet(x / CELL_SIZE, y / CELL_SIZE)) {
+                    int offX = x % CELL_SIZE - CELL_SIZE / 2;
+                    int offY = y % CELL_SIZE - CELL_SIZE / 2;
+                    if(offX * offX + offY * offY <= 4)
+                        floorColor = color(255, 220, 160);
                 }
 
                 p.plotPixel(x, y, floorColor);
