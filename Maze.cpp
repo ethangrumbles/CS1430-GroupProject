@@ -1,3 +1,14 @@
+/*
+ * Author: Ethan Grumbles, Isaac McCollum, Jacob Guerrero, Jarrett Martin, Pablo LaraMunoz
+ * File: Maze.cpp
+ * Assignment Title: Maze.cpp - Group 5 Project
+ * Assignment Description: Defines the Maze class functions. Loads a maze from a text file,
+ * draws tiles, pellets, and tokens, and handles wall checks, eating pellets, and taking tokens.
+ * Due Date: 12/06/2026
+ * Date Created: 11/05/2026
+ * Date Last Modified: 12/06/2026
+ */
+
 #include "Maze.h"
 #include <fstream>
 #include <SDL2/SDL.h>
