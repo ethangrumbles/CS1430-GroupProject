@@ -1,3 +1,14 @@
+/*
+ * Author: Ethan Grumbles, Isaac McCollum, Jacob Guerrero, Jarrett Martin, Pablo LaraMunoz
+ * File: Maze.h
+ * Assignment Title: Maze.h - Group 5 Project
+ * Assignment Description: Declares the Maze class, which stores the map grid, the pellets,
+ * and the bonus tokens, and lists the functions used to load, draw, and check the maze.
+ * Due Date: 12/06/2026
+ * Date Created: 11/05/2026
+ * Date Last Modified: 12/06/2026
+ */
+
 #ifndef MAZE_H_
 #define MAZE_H_
 
