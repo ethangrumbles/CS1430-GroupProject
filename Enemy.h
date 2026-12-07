@@ -23,19 +23,62 @@ private:
     vector<bool>  opaque;
     int           spriteW, spriteH;
 
+    //description: checks if the enemy is centered on a tile
+    //return: true if centered
+    //precondition: none
+    //postcondition: nothing changes
     bool atCenter() const;
+
+    //description: picks a direction toward the target tile
+    //return: none
+    //precondition: enemy is at a tile center
+    //postcondition: dx and dy are updated
     void chooseDirection(const Maze& m, int targetCol, int targetRow);
+
+    //description: erases the enemy by repainting the maze under it
+    //return: none
+    //precondition: maze is loaded
+    //postcondition: the enemy's area shows the maze
     void erase(SDL_Plotter& p, const Maze& m) const;
 
 public:
     Enemy(point start, color c, int mode = CHASE,
           int startDelay = 0, int radius = 7, int speed = 1);
 
+    //description: loads the enemy image from a file
+    //return: true if loaded
+    //precondition: file is a valid BMP
+    //postcondition: sprite is stored for drawing
     bool  loadSprite(const char* file);
+
+    //description: updates the enemy for one frame
+    //return: none
+    //precondition: maze is loaded
+    //postcondition: enemy moves, or its delay decreases
     void  update(SDL_Plotter& p, const Maze& m, point playerPos, point playerDir);
+
+    //description: draws the enemy (sprite or colored circle)
+    //return: none
+    //precondition: plotter is initialized
+    //postcondition: enemy is plotted
     void  draw(SDL_Plotter& p) const;
+
+    //description: returns the enemy to its spawn
+    //return: none
+    //precondition: none
+    //postcondition: position and delay are restored
     void  reset();
+
+    //description: checks for a collision with a circle
+    //return: true if they touch
+    //precondition: p is a center in pixels
+    //postcondition: nothing changes
     bool  touches(point p, int otherRadius) const;
+
+    //description: gets the enemy's center
+    //return: position in pixels
+    //precondition: none
+    //postcondition: nothing changes
     point getPosition() const;
 };
 
