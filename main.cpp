@@ -8,6 +8,7 @@
 #include <fstream>
 #include <vector>
 
+//Data Abstraction
 const int TOTAL_MAZES = 5;
 const int NUM_ENEMIES = 4;
 
@@ -21,22 +22,24 @@ const color ENEMY_COLORS[NUM_ENEMIES] = {
 // 2 chase directly and 2 use ambush tactics.
 const int ENEMY_MODE[NUM_ENEMIES] = { CHASE, AMBUSH, CHASE, AMBUSH };
 
+// Returns the file name for maze number n.
 string mazeFileName(int n)
 {
     if(n == 1) return "maze.txt";
     return "maze" + to_string(n) + ".txt";
 }
 
+// Picks a random maze that is different from the last one played.
 int chooseMaze()
 {
     const string stateFile = "last_maze.txt";
-
     int last = 0;
+    int mazeNumber;
+
     ifstream in(stateFile);
     if(in) in >> last;
     in.close();
 
-    int mazeNumber;
     do {
         mazeNumber = rand() % TOTAL_MAZES + 1;
     } while(mazeNumber == last);
@@ -62,10 +65,20 @@ void resetGame(SDL_Plotter& g, Maze& maze, Player& ball, vector<Enemy>& enemies)
 int main(int argc, char* argv[])
 {
     Maze maze;
+    vector<Enemy> enemies;
+    int room;
+    int lastRoom = 0;
+    int score = 0;
+    int lives = 3;
+    int col, row, tokenRoom;
+    bool moved, caught;
+    bool won = false;
+    string mazeFile;
 
+    //Input
     srand(time(nullptr));
 
-    string mazeFile = mazeFileName(chooseMaze());
+    mazeFile = mazeFileName(chooseMaze());
     cout << "Loading " << mazeFile << endl;
 
     if(!maze.load(mazeFile))
@@ -74,6 +87,7 @@ int main(int argc, char* argv[])
         return 1;
     }
 
+    // The window and player are created here because they need the loaded maze.
     SDL_Plotter g(
         maze.getHeightPx(),
         maze.getWidthPx()
@@ -87,7 +101,6 @@ int main(int argc, char* argv[])
     }
 
     // ---- Enemies: one per room (1..4) ----
-    vector<Enemy> enemies;
     for(int i = 0; i < NUM_ENEMIES; i++)
     {
         point spawn;
@@ -109,15 +122,11 @@ int main(int argc, char* argv[])
         enemies.push_back(e);
     }
 
+    //Process
     maze.draw(g);
     for(size_t i = 0; i < enemies.size(); i++) enemies[i].draw(g);
     ball.draw(g);
     g.update();
-
-    int room;
-    int lastRoom = 0;
-    int score = 0;
-    int lives = 3;
 
     while(!g.getQuit())
     {
@@ -126,17 +135,18 @@ int main(int argc, char* argv[])
             ball.setDirection(g.getKey());
         }
 
-        bool moved = ball.move(g, maze);
+        moved = ball.move(g, maze);
 
         // Enemies: move first, then draw them all (prevents them from erasing each other).
         for(size_t i = 0; i < enemies.size(); i++)
             enemies[i].update(g, maze, ball.getPosition(), ball.getDirection());
+
         for(size_t i = 0; i < enemies.size(); i++)
             enemies[i].draw(g);
         ball.draw(g);   // The player is always drawn on top.
 
         // You got caught?
-        bool caught = false;
+        caught = false;
         for(size_t i = 0; i < enemies.size(); i++)
         {
             if(enemies[i].touches(ball.getPosition(), ball.getRadius()))
@@ -153,16 +163,7 @@ int main(int argc, char* argv[])
             lives--;
             cout << "Caught by an enemy! Lives left: " << lives << endl;
 
-            if(lives == 0)
-            {
-                for(int y = 0; y < g.getRow(); y++)
-                    for(int x = 0; x < g.getCol(); x++)
-                        g.plotPixel(x, y, color(200, 30, 30));
-                g.update();
-                cout << "Game over! Final score: " << score << endl;
-                g.Sleep(3000);
-                break;
-            }
+            if(lives == 0) break;
 
             g.Sleep(600);
             while(g.kbhit()) g.getKey();    // discard pending keys
@@ -174,8 +175,8 @@ int main(int argc, char* argv[])
         if(moved)
         {
             // Eat the pellet on the tile the player is standing on.
-            int col = ball.getPosition().x / CELL_SIZE;
-            int row = ball.getPosition().y / CELL_SIZE;
+            col = ball.getPosition().x / CELL_SIZE;
+            row = ball.getPosition().y / CELL_SIZE;
             if(maze.eatPellet(col, row))
             {
                 score += 10;
@@ -185,17 +186,12 @@ int main(int argc, char* argv[])
             // Win: every pellet eaten.
             if(maze.pelletsLeft() == 0)
             {
-                for(int y = 0; y < g.getRow(); y++)
-                    for(int x = 0; x < g.getCol(); x++)
-                        g.plotPixel(x, y, color(30, 170, 60));
-                g.update();
-                cout << "You win! Final score: " << score << endl;
-                g.Sleep(3000);
+                won = true;
                 break;
             }
 
             // Pick up a room token for bonus points.
-            int tokenRoom = maze.takeToken(ball.getPosition().x, ball.getPosition().y);
+            tokenRoom = maze.takeToken(ball.getPosition().x, ball.getPosition().y);
             if(tokenRoom)
             {
                 score += 50;
@@ -219,6 +215,33 @@ int main(int argc, char* argv[])
 
         g.Sleep(10);
     }
+
+    //Output
+    if(lives == 0 || won)
+    {
+        // Green screen for a win, red screen for game over.
+        color endColor = won ? color(30, 170, 60) : color(200, 30, 30);
+
+        for(int y = 0; y < g.getRow(); y++)
+            for(int x = 0; x < g.getCol(); x++)
+                g.plotPixel(x, y, endColor);
+        g.update();
+
+        cout << (won ? "You win!" : "Game over!")
+             << " Final score: " << score << endl;
+        g.Sleep(3000);
+    }
+
+    //Assumptions
+    // - The files maze.txt and maze2.txt to maze5.txt are in the working
+    //   directory and have a valid maze format.
+    // - The program can read and write last_maze.txt in that directory.
+    // - TOTAL_MAZES is at least 2; otherwise chooseMaze() could loop forever.
+    // - Each maze has rooms 1 to 4. If a room is missing, its enemy is skipped.
+    // - player.bmp and enemy1.bmp to enemy4.bmp are optional; a default
+    //   drawing is used if they cannot be loaded.
+    // - SDL and the SDL_Plotter library are installed and configured.
+    // - The user controls the player with the keyboard.
 
     return 0;
 }
