@@ -1,3 +1,14 @@
+/*
+ * Author: Ethan Grumbles, Isaac McCollum, Jacob Guerrero, Jarrett Martin, Pablo LaraMunoz
+ * File: Player.cpp
+ * Assignment Title: Player.cpp - Group 5 Project
+ * Assignment Description: Defines the Player class functions. Handles direction input,
+ * turning at corridors, wall collision using the player's circle shape, and drawing the player sprite.
+ * Due Date: 12/06/2026
+ * Date Created: 11/05/2026
+ * Date Last Modified: 12/06/2026
+ */
+
 #include "Player.h"
 #include <cstdlib>
 #include <SDL2/SDL.h>
