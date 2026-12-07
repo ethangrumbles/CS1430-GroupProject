@@ -1,3 +1,14 @@
+/*
+ * Author: Ethan Grumbles, Isaac McCollum, Jacob Guerrero, Jarrett Martin, Pablo LaraMunoz
+ * File: Enemy.cpp
+ * Assignment Title: Enemy.cpp - Group 5 Project
+ * Assignment Description: Defines the Enemy class functions. Handles the start delay, picks a direction using a breadth first 
+ search toward the player (or ahead of the player), checks for touching the player, and draws the enemy.
+ * Due Date: 12/06/2026
+ * Date Created: 11/05/2026
+ * Date Last Modified: 12/06/2026
+ */
+
 #include "Enemy.h"
 #include <cstdlib>
 #include <queue>
