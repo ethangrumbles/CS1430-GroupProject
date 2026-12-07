@@ -1,3 +1,14 @@
+/*
+ * Author: Ethan Grumbles, Isaac McCollum, Jacob Guerrero, Jarrett Martin, Pablo LaraMunoz
+ * File: Player.h
+ * Assignment Title: Player.h - Group 5 Project
+ * Assignment Description: Declares the Player class, which stores the player's position,
+ * direction, and sprite, and lists the functions for movement, collision, and drawing.
+ * Due Date: 12/06/2026
+ * Date Created: 11/05/2026
+ * Date Last Modified: 12/06/2026
+ */
+
 #ifndef PLAYER_H_
 #define PLAYER_H_
 
