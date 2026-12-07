@@ -66,4 +66,4 @@ If your version of `SDL_Plotter` uses sound, also add `-lSDL2_mixer`.
 
 ## Authors
 
-- Ethan Grumbles, Isaac McCollum, Jacob Guerrero, Jarrett Martin, Pablo LaraMunoz
+- Ethan Grumbles, Isaac McCollum, Jacob Guerrero, Jarrett Martin, & Pablo LaraMunoz
