@@ -1,3 +1,15 @@
+/*
+ * Author: Ethan Grumbles, Isaac McCollum, Jacob Guerrero, Jarrett Martin, Pablo LaraMunoz
+ * File: main.cpp
+ * Assignment Title: main.cpp - Group 5 Project
+ * Assignment Description: Contains the game loop for the maze chase game. It picks a random maze,
+ * handles keyboard input, moves the player and enemies, tracks score and lives,
+ * and checks for the win and lose conditions.
+ * Due Date: 12/06/2026
+ * Date Created: 11/05/2026
+ * Date Last Modified: 12/06/2026
+ */
+
 #include "SDL_Plotter.h"
 #include "Maze.h"
 #include "Player.h"
