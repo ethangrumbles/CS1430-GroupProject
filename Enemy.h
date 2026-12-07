@@ -1,3 +1,14 @@
+/*
+ * Author: Ethan Grumbles, Isaac McCollum, Jacob Guerrero, Jarrett Martin, Pablo LaraMunoz
+ * File: Enemy.h
+ * Assignment Title: Enemy.h - Group 5 Project
+ * Assignment Description: Declares the Enemy class, which stores an enemy's position, spawn point, mode,
+ * and sprite, and lists the functions for updating, pathfinding, and drawing.
+ * Due Date: 12/06/2026
+ * Date Created: 11/05/2026
+ * Date Last Modified: 12/06/2026
+ */
+
 #ifndef ENEMY_H_
 #define ENEMY_H_
 
